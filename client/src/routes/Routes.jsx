@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router";
+import DashboardLayout from "../layouts/DashboardLayout";
 import MainLayout from "../layouts/MainLayout";
 import About from "../pages/About/About";
 import Login from "../pages/Auth/Login";
@@ -8,7 +9,7 @@ import Home from "../pages/Home/Home";
 import ServiceCoverage from "../pages/ServiceCoverage/ServiceCoverage";
 import ServiceDetails from "../pages/ServiceDetails/ServiceDetails";
 import Services from "../pages/Services/Services";
-import PrivateRoute from "./PrivateRoute";
+import RoleBasedRoute from "./RoleBasedRoute";
 
 export const router = createBrowserRouter([
   // main layouts
@@ -33,8 +34,19 @@ export const router = createBrowserRouter([
   { path: "*", Component: NotFound },
 
   //   DashboardLayouts
-  { path: "/dashboard", element: <PrivateRoute>
-    
-  </PrivateRoute> },
-  //   user routes
+  {
+    path: "/dashboard",
+    element: (
+      <RoleBasedRoute allowedRoles="admin">
+        <DashboardLayout />
+      </RoleBasedRoute>
+    ),
+  },
+  // user routes
 ]);
+
+{
+  /* <RoleBasedRoute allowedRoles="user">
+        <DashboardLayout />
+      </RoleBasedRoute> */
+}

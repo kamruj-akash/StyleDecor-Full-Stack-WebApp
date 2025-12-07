@@ -4,6 +4,12 @@ const cors = require("cors");
 const app = express();
 const port = process.env.PORT || 3000;
 require("dotenv").config();
+var admin = require("firebase-admin");
+var serviceAccount = require("./firebaseKey.json");
+const { useCallback } = require("react");
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount),
+});
 
 // middleware
 app.use(cors());
@@ -18,10 +24,23 @@ const isoTime = () => {
   return date;
 };
 
-const jwtVerify = (req, res, next) => {
-  console.log(req.body);
-  const userToken = req.headers.Authorization;
-  console.log(userToken);
+const jwtVerify = async (req, res, next) => {
+  if (!req.headers.authorization) {
+    res.status(401).send({ message: "un-authorize access!" });
+    return;
+  }
+  const userToken = req.headers.authorization.split(" ")[1];
+  if (!userToken) {
+    res.status(401).send({ message: "un-authorize access!" });
+    return;
+  }
+  try {
+    const decoded = await admin.auth().verifyIdToken(userToken);
+    req.tokenEmail = decoded.email;
+    next();
+  } catch {
+    return res.status(404).send({ message: "forbidden access!" });
+  }
 };
 
 // Create a MongoClient with a MongoClientOptions
@@ -65,13 +84,20 @@ async function run() {
         res.status(500).send("internal server Error");
       }
     });
-    app.get("/users", async (req, res) => {
-      try {
-        const users = await userColl.find().toArray();
-        res.send(users);
-      } catch (error) {
-        console.error(error);
-        res.status(500).send("internal server Error");
+
+    app.get("/users", jwtVerify, async (req, res) => {
+      const isAdmin = await userColl.findOne({ email: req.tokenEmail });
+
+      if (isAdmin.role === "admin") {
+        try {
+          const users = await userColl.find().toArray();
+          res.send(users);
+        } catch (error) {
+          console.error(error);
+          res.status(500).send("internal server Error");
+        }
+      } else {
+        res.status(403).send({ message: "forbidden access!!" });
       }
     });
     app.patch("/user/login", async (req, res) => {
@@ -90,6 +116,8 @@ async function run() {
     // get role
     app.get("/user/role", jwtVerify, async (req, res) => {
       try {
+        const userRole = await userColl.findOne({ email: req.tokenEmail });
+        res.send({ role: userRole.role });
       } catch (error) {
         console.error(error);
         res.status(500).send("internal server Error");
@@ -101,6 +129,10 @@ async function run() {
   }
 }
 run().catch(console.dir);
+
+app.use((req, res) => {
+  res.status(404).json({ message: "API Not Found" });
+});
 
 app.get("/", (req, res) => {
   res.send("api working fine!");

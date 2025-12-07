@@ -52,7 +52,8 @@ const AuthContextProvider = ({ children }) => {
   // signout
   const logOut = () => {
     setLoading(true);
-    return signOut(auth);
+    signOut(auth);
+    return setLoading(false);
   };
 
   const authInfo = {
