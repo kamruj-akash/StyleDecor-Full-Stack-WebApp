@@ -1,3 +1,4 @@
+echo "server/firebaseKey.json" 
 # Logs
 logs
 *.log
