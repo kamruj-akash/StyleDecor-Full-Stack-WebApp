@@ -10,7 +10,7 @@ const useRole = () => {
     queryKey: ["user-role", user?.email],
     queryFn: async () => {
       const res = await axiosSecure.get(`/user/role`);
-      return res.data?.role;
+      return res.data?.role || "user";
     },
   });
 

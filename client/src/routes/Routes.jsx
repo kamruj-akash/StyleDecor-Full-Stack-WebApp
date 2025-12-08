@@ -1,4 +1,6 @@
 import { createBrowserRouter } from "react-router";
+import Admin from "../Admin/Pages/Dashboard/Admin";
+import Decorators from "../Admin/Pages/Decorators/Decorators";
 import DashboardLayout from "../layouts/DashboardLayout";
 import MainLayout from "../layouts/MainLayout";
 import About from "../pages/About/About";
@@ -9,10 +11,12 @@ import Home from "../pages/Home/Home";
 import ServiceCoverage from "../pages/ServiceCoverage/ServiceCoverage";
 import ServiceDetails from "../pages/ServiceDetails/ServiceDetails";
 import Services from "../pages/Services/Services";
+import UserDashboard from "../User/User/UserDashboard";
+import PrivateRoute from "./PrivateRoute";
 import RoleBasedRoute from "./RoleBasedRoute";
 
 export const router = createBrowserRouter([
-  // main layouts
+  // PUBLIC ROUTES
   {
     path: "/",
     Component: MainLayout,
@@ -25,24 +29,67 @@ export const router = createBrowserRouter([
     ],
   },
 
-  // admin layouts
-  //   {}
-
-  //   auth
-  { path: "sign-up", Component: Signup },
-  { path: "login", Component: Login },
+  // AUTH ROUTES
+  { path: "/sign-up", Component: Signup },
+  { path: "/login", Component: Login },
   { path: "*", Component: NotFound },
 
-  //   DashboardLayouts
+  // DASHBOARD (Protected)
   {
-    path: "/dashboard",
+    path: "dashboard",
     element: (
-      <RoleBasedRoute allowedRoles="admin">
+      <PrivateRoute>
         <DashboardLayout />
-      </RoleBasedRoute>
+      </PrivateRoute>
     ),
+
+    children: [
+      /** ----------------------
+       *   ADMIN DASHBOARD
+       * ---------------------- */
+      {
+        path: "admin",
+        element: (
+          <RoleBasedRoute allowedRoles={"admin"}>
+            <Admin />
+          </RoleBasedRoute>
+        ),
+      },
+
+      {
+        path: "decorators",
+        element: (
+          <RoleBasedRoute allowedRoles={"admin"}>
+            <Decorators />
+          </RoleBasedRoute>
+        ),
+      },
+
+      /** ----------------------
+       *   USER DASHBOARD
+       * ---------------------- */
+      {
+        path: "user",
+        element: (
+          <RoleBasedRoute allowedRoles={"user"}>
+            <UserDashboard />
+          </RoleBasedRoute>
+        ),
+      },
+
+      /** ----------------------
+       *   DECORATOR DASHBOARD
+       * ---------------------- */
+      {
+        path: "decorator",
+        element: (
+          <RoleBasedRoute allowedRoles={"admin"}>
+            <div>Decorator Dashboard Coming...</div>
+          </RoleBasedRoute>
+        ),
+      },
+    ],
   },
-  // user routes
 ]);
 
 {
