@@ -5,6 +5,7 @@ const navItems = [
   { name: "Contact", path: "/contact" },
 ];
 
+import { useQueryClient } from "@tanstack/react-query";
 import { Circle, LogOut, User } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { SyncLoader } from "react-spinners";
@@ -12,10 +13,13 @@ import useAuth from "../../hooks/useAuth";
 
 const Navbar = () => {
   const { user, logOut, setUser, loading } = useAuth();
+  const queryClient = useQueryClient();
 
-  const handleLogout = async () => {
-    await logOut();
-    setUser(null);
+  const handleLogout = () => {
+    logOut().then(() => {
+      queryClient.invalidateQueries(["user-role"]);
+      setUser(null);
+    });
   };
 
   return (

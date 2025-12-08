@@ -18,8 +18,7 @@ const Signup = () => {
   } = useForm();
 
   const handleRegisterUser = (data) => {
-    const userPhoto = data.photo[0]; //VITE_ImageBB_API
-    // 1. store the image in form data
+    const userPhoto = data.photo[0];
     const formData = new FormData();
     formData.append("image", userPhoto);
     const image_API_URL = `https://api.imgbb.com/1/upload?key=${

@@ -5,8 +5,12 @@ const app = express();
 const port = process.env.PORT || 3000;
 require("dotenv").config();
 var admin = require("firebase-admin");
-var serviceAccount = require("./firebaseKey.json");
 const { useCallback } = require("react");
+
+const decoded = Buffer.from(process.env.firebaseAdminSDK, "base64").toString(
+  "utf8"
+);
+const serviceAccount = JSON.parse(decoded);
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
 });
@@ -124,6 +128,32 @@ async function run() {
       }
     });
 
+    const serviceColl = styleDecorDB.collection("Services");
+    // services
+    app.post("/service", async (req, res) => {
+      try {
+        const newService = {
+          ...req.body,
+          createdAt: isoTime(),
+          updatedAt: isoTime(),
+        };
+        const posted = await serviceColl.insertOne(newService);
+        res.send(posted);
+      } catch (error) {
+        console.error(error);
+        res.status(500).send("internal server Error");
+      }
+    });
+
+    app.get("/services", async (req, res) => {
+      try {
+        const services = await serviceColl.find().toArray();
+        res.send(services);
+      } catch (error) {
+        console.error(error);
+        res.status(500).send("internal server Error");
+      }
+    });
     //
   } finally {
   }

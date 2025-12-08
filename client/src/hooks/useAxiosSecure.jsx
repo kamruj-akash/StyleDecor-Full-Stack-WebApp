@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import useAuth from "./useAuth";
 
-const axiosSecure = axios.create({
+export const axiosSecure = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 });
 
@@ -14,9 +14,9 @@ const useAxiosSecure = () => {
   useEffect(() => {
     axiosSecure.interceptors.request.use(
       (config) => {
-        if (user?.accessToken) {
-          config.headers.Authorization = `Bearer ${user.accessToken}`;
-        }
+        // if (user?.accessToken) {
+        //   config.headers.Authorization = `Bearer ${user.accessToken}`;
+        // }
         return config;
       },
       (error) => Promise.reject(error)

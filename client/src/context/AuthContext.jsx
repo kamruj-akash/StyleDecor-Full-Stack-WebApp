@@ -9,6 +9,7 @@ import {
 } from "firebase/auth";
 import { createContext, useEffect, useState } from "react";
 import { auth } from "../firebase/firebase.config";
+import { axiosSecure } from "../hooks/useAxiosSecure";
 
 const AuthContext = createContext();
 
@@ -40,20 +41,23 @@ const AuthContextProvider = ({ children }) => {
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
+        axiosSecure.defaults.headers.common[
+          "Authorization"
+        ] = `Bearer ${currentUser.accessToken}`;
         setUser(currentUser);
         return setLoading(false);
       } else {
+        setUser(null);
         setLoading(false);
-        return unSubscribe;
       }
     });
+    return () => unSubscribe();
   }, []);
 
   // signout
   const logOut = () => {
     setLoading(true);
-    signOut(auth);
-    return setLoading(false);
+    return signOut(auth);
   };
 
   const authInfo = {

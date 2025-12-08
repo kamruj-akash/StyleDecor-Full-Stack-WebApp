@@ -4,10 +4,10 @@ import useAuth from "../hooks/useAuth";
 import useRole from "../hooks/useRole";
 
 const RoleBasedRoute = ({ children, allowedRoles }) => {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const { role, roleLoading } = useRole();
 
-  if (roleLoading) return <Loading />;
+  if (loading || roleLoading) return <Loading />;
 
   if (!user) {
     return <Navigate to={"/login"} />;

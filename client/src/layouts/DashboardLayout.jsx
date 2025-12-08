@@ -7,14 +7,10 @@ import {
   Users,
 } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router";
-import useAuth from "../hooks/useAuth";
 import useRole from "../hooks/useRole";
 
 const DashboardLayout = () => {
   const { role, roleLoading } = useRole();
-  const { user } = useAuth();
-
-  console.log({ role, roleLoading, userEmail: user.email });
 
   if (roleLoading) return null;
 

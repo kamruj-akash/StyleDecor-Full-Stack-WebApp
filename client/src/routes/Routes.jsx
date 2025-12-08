@@ -14,6 +14,7 @@ import Services from "../pages/Services/Services";
 import UserDashboard from "../User/User/UserDashboard";
 import PrivateRoute from "./PrivateRoute";
 import RoleBasedRoute from "./RoleBasedRoute";
+import ServicesList from "../Admin/Pages/Services/ServicesList";
 
 export const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -61,6 +62,14 @@ export const router = createBrowserRouter([
         element: (
           <RoleBasedRoute allowedRoles={"admin"}>
             <Decorators />
+          </RoleBasedRoute>
+        ),
+      },
+      {
+        path: "services",
+        element: (
+          <RoleBasedRoute allowedRoles={"admin"}>
+            <ServicesList />
           </RoleBasedRoute>
         ),
       },
