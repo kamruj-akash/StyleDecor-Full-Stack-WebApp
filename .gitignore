@@ -1,27 +1,54 @@
-echo "server/firebaseKey.json" 
+# =========================
+# ROOT
+# =========================
+.env
+.env.local
+.env.production
+.env.development
+
+# Secrets & Keys
+**/firebaseKey.json
+**/*serviceAccount*.json
+**/*.pem
+**/*.key
+
 # Logs
 logs
 *.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# =========================
+# NODE / BACKEND
+# =========================
+node_modules/
+dist/
+build/
 
-firebaseKey.json
+# =========================
+# FRONTEND (React / Next)
+# =========================
+.next/
+out/
+build/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# =========================
+# CACHES
+# =========================
+.cache
+.npm
+.eslintcache
+
+# =========================
+# SYSTEM FILES
+# =========================
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# =========================
+# IDE / EDITOR
+# =========================
+.vscode/
+.idea/
+*.swp
