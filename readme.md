@@ -2,10 +2,10 @@
 
 # 🎨 StyleDecor
 
-### *Smart Home & Ceremony Decoration Booking System*
+### _Smart Home & Ceremony Decoration Booking System_
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Now-00C7B7?style=for-the-badge)](https://your-client-live-url.vercel.app)
-[![Server](https://img.shields.io/badge/⚡_Server-API_Docs-FF6B6B?style=for-the-badge)](https://your-server-live-url.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Now-00C7B7?style=for-the-badge)](https://style-home-decor.web.app/)
+[![Server](https://img.shields.io/badge/⚡_Server-API_Docs-FF6B6B?style=for-the-badge)](https://style-decor-server-nine.vercel.app/)
 
 **Transform your decoration business with intelligent booking management**
 
@@ -54,7 +54,7 @@ Traditional decoration businesses face significant operational challenges:
 **StyleDecor** is a comprehensive full-stack platform that digitizes the entire decoration service workflow:
 
 ```
-User Books Service → Secure Payment → Admin Assigns Decorator → 
+User Books Service → Secure Payment → Admin Assigns Decorator →
 Real-time Status Updates → Service Completion → Analytics Dashboard
 ```
 
@@ -64,35 +64,35 @@ Real-time Status Updates → Service Completion → Analytics Dashboard
 
 ### 👥 For Users (Customers)
 
-| Feature | Description |
-|---------|-------------|
-| 🔍 **Smart Search** | Filter services by category, price range, and availability |
-| 📅 **Easy Booking** | Book on-site or in-studio decorations in 3 simple steps |
-| 💳 **Secure Payments** | Stripe-powered payment gateway with instant confirmation |
-| 📊 **Booking Dashboard** | Track all bookings, payment status, and service progress |
-| 🔔 **Real-time Updates** | Live status updates from planning to completion |
-| ❌ **Flexible Cancellation** | Cancel bookings before decorator assignment |
+| Feature                      | Description                                                |
+| ---------------------------- | ---------------------------------------------------------- |
+| 🔍 **Smart Search**          | Filter services by category, price range, and availability |
+| 📅 **Easy Booking**          | Book on-site or in-studio decorations in 3 simple steps    |
+| 💳 **Secure Payments**       | Stripe-powered payment gateway with instant confirmation   |
+| 📊 **Booking Dashboard**     | Track all bookings, payment status, and service progress   |
+| 🔔 **Real-time Updates**     | Live status updates from planning to completion            |
+| ❌ **Flexible Cancellation** | Cancel bookings before decorator assignment                |
 
 ### 🎨 For Decorators
 
-| Feature | Description |
-|---------|-------------|
-| 📋 **Project Dashboard** | View all assigned projects in one place |
+| Feature                  | Description                                       |
+| ------------------------ | ------------------------------------------------- |
+| 📋 **Project Dashboard** | View all assigned projects in one place           |
 | ✅ **Status Management** | Update service progress through 6 workflow stages |
-| 📆 **Today's Schedule** | See all bookings scheduled for today |
-| 💰 **Earnings Tracker** | Monitor completed projects and total earnings |
-| 📱 **Mobile Friendly** | Manage work on-the-go from any device |
+| 📆 **Today's Schedule**  | See all bookings scheduled for today              |
+| 💰 **Earnings Tracker**  | Monitor completed projects and total earnings     |
+| 📱 **Mobile Friendly**   | Manage work on-the-go from any device             |
 
 ### 🛠️ For Admins
 
-| Feature | Description |
-|---------|-------------|
-| 📦 **Service Management** | Full CRUD operations for services and packages |
-| 👤 **User Management** | Manage users, assign roles, and handle permissions |
-| 🎯 **Decorator Assignment** | Assign decorators to paid bookings strategically |
-| 📊 **Analytics Dashboard** | Revenue tracking, service demand, and business insights |
-| 🔐 **Role Management** | Approve decorators and manage access levels |
-| 💼 **Business Overview** | Complete visibility of operations and performance |
+| Feature                     | Description                                             |
+| --------------------------- | ------------------------------------------------------- |
+| 📦 **Service Management**   | Full CRUD operations for services and packages          |
+| 👤 **User Management**      | Manage users, assign roles, and handle permissions      |
+| 🎯 **Decorator Assignment** | Assign decorators to paid bookings strategically        |
+| 📊 **Analytics Dashboard**  | Revenue tracking, service demand, and business insights |
+| 🔐 **Role Management**      | Approve decorators and manage access levels             |
+| 💼 **Business Overview**    | Complete visibility of operations and performance       |
 
 ---
 
@@ -103,6 +103,7 @@ Real-time Status Updates → Service Completion → Analytics Dashboard
 <td width="50%">
 
 ### 🔑 Authentication Methods
+
 - Email & Password
 - Social Login (Google/Facebook)
 - JWT Token-based sessions
@@ -113,6 +114,7 @@ Real-time Status Updates → Service Completion → Analytics Dashboard
 <td width="50%">
 
 ### 🛡️ Authorization Levels
+
 - **User** - Book services, manage bookings
 - **Decorator** - Update project status
 - **Admin** - Full system control
@@ -140,6 +142,7 @@ graph LR
 ```
 
 **Status Stages:**
+
 1. 📌 **Assigned** - Decorator assigned to project
 2. 📝 **Planning Phase** - Design and requirement finalization
 3. 📦 **Materials Prepared** - All items and props ready
@@ -154,18 +157,21 @@ graph LR
 <div align="center">
 
 ### Frontend
+
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
 ![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white)
 
 ### Backend
+
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=JSON%20web%20tokens&logoColor=white)
 
 ### Tools & Services
+
 ![Stripe](https://img.shields.io/badge/Stripe-008CDD?style=for-the-badge&logo=stripe&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
@@ -243,18 +249,21 @@ graph LR
 ### 📥 Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone https://github.com/yourusername/styledecor.git
 cd styledecor
 ```
 
 2. **Install Client Dependencies**
+
 ```bash
 cd client
 npm install
 ```
 
 3. **Install Server Dependencies**
+
 ```bash
 cd ../server
 npm install
@@ -275,6 +284,7 @@ npm run dev
 ```
 
 6. **Access the Application**
+
 - Frontend: `http://localhost:5173`
 - Backend: `http://localhost:5000`
 
@@ -330,6 +340,7 @@ CLIENT_URL=http://localhost:5173
 ## 📡 API Documentation
 
 ### Base URL
+
 ```
 Production: https://your-server-live-url.vercel.app/api
 Development: http://localhost:5000/api
@@ -337,42 +348,44 @@ Development: http://localhost:5000/api
 
 ### Authentication Endpoints
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/auth/register` | Register new user | No |
-| POST | `/auth/login` | Login user | No |
-| GET | `/auth/profile` | Get user profile | Yes |
-| PUT | `/auth/profile` | Update profile | Yes |
+| Method | Endpoint         | Description       | Auth Required |
+| ------ | ---------------- | ----------------- | ------------- |
+| POST   | `/auth/register` | Register new user | No            |
+| POST   | `/auth/login`    | Login user        | No            |
+| GET    | `/auth/profile`  | Get user profile  | Yes           |
+| PUT    | `/auth/profile`  | Update profile    | Yes           |
 
 ### Services Endpoints
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/services` | Get all services | No |
-| GET | `/services/:id` | Get service details | No |
-| POST | `/services` | Create service | Admin |
-| PUT | `/services/:id` | Update service | Admin |
-| DELETE | `/services/:id` | Delete service | Admin |
+| Method | Endpoint        | Description         | Auth Required |
+| ------ | --------------- | ------------------- | ------------- |
+| GET    | `/services`     | Get all services    | No            |
+| GET    | `/services/:id` | Get service details | No            |
+| POST   | `/services`     | Create service      | Admin         |
+| PUT    | `/services/:id` | Update service      | Admin         |
+| DELETE | `/services/:id` | Delete service      | Admin         |
 
 ### Bookings Endpoints
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/bookings` | Get user bookings | User |
-| GET | `/bookings/:id` | Get booking details | User |
-| POST | `/bookings` | Create booking | User |
-| PUT | `/bookings/:id/status` | Update status | Decorator/Admin |
-| DELETE | `/bookings/:id` | Cancel booking | User |
+| Method | Endpoint               | Description         | Auth Required   |
+| ------ | ---------------------- | ------------------- | --------------- |
+| GET    | `/bookings`            | Get user bookings   | User            |
+| GET    | `/bookings/:id`        | Get booking details | User            |
+| POST   | `/bookings`            | Create booking      | User            |
+| PUT    | `/bookings/:id/status` | Update status       | Decorator/Admin |
+| DELETE | `/bookings/:id`        | Cancel booking      | User            |
 
 <details>
 <summary><b>View More Endpoints</b></summary>
 
 ### Payment Endpoints
+
 - `POST /payments/create-intent` - Create payment intent
 - `POST /payments/confirm` - Confirm payment
 - `GET /payments/history` - Get payment history
 
 ### Admin Endpoints
+
 - `GET /admin/users` - Get all users
 - `PUT /admin/users/:id/role` - Update user role
 - `GET /admin/analytics` - Get business analytics
@@ -431,15 +444,19 @@ npm start
 <summary><b>View Application Screenshots</b></summary>
 
 ### Landing Page
+
 ![Landing](https://via.placeholder.com/800x450/00C7B7/FFFFFF?text=Landing+Page)
 
 ### Service Catalog
+
 ![Services](https://via.placeholder.com/800x450/4ECDC4/FFFFFF?text=Service+Catalog)
 
 ### Booking Dashboard
+
 ![Dashboard](https://via.placeholder.com/800x450/FF6B6B/FFFFFF?text=User+Dashboard)
 
 ### Admin Panel
+
 ![Admin](https://via.placeholder.com/800x450/95E1D3/000000?text=Admin+Panel)
 
 </details>
@@ -449,6 +466,7 @@ npm start
 ## 🗺️ Roadmap
 
 ### ✅ Completed
+
 - [x] Role-based authentication system
 - [x] Service booking workflow
 - [x] Stripe payment integration
@@ -457,21 +475,21 @@ npm start
 - [x] Responsive design
 
 ### 🚧 In Progress
+
 - [ ] Email notification system
 - [ ] SMS alerts via Twilio
 - [ ] Advanced search filters
 
 ### 📋 Planned Features
+
 - [ ] **Q1 2024**
   - [ ] Coupon & discount system
   - [ ] Service packages
   - [ ] Review & rating system
-  
 - [ ] **Q2 2024**
   - [ ] Multi-location support
   - [ ] AI-based decorator recommendation
   - [ ] Mobile app (React Native)
-  
 - [ ] **Q3 2024**
   - [ ] Subscription plans
   - [ ] Advanced analytics with charts
@@ -566,7 +584,7 @@ If this project helped you, please consider giving it a ⭐ star on GitHub!
 
 **Made with ❤️ by [Your Name]**
 
-*Building the future of decoration services, one booking at a time*
+_Building the future of decoration services, one booking at a time_
 
 [![GitHub stars](https://img.shields.io/github/stars/yourusername/styledecor?style=social)](https://github.com/yourusername/styledecor)
 [![GitHub forks](https://img.shields.io/github/forks/yourusername/styledecor?style=social)](https://github.com/yourusername/styledecor/fork)
