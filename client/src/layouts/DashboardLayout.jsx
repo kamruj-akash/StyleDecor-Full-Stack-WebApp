@@ -3,8 +3,7 @@ import {
   LayoutDashboardIcon,
   Paintbrush,
   ServerCogIcon,
-  Settings,
-  Users,
+  User,
 } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router";
 import useRole from "../hooks/useRole";
@@ -16,7 +15,6 @@ const DashboardLayout = () => {
 
   return (
     <div className="flex min-h-screen bg-[#F7F6FB]">
-      {/* SIDEBAR */}
       <aside className="w-64 bg-white border-r border-base-200 p-6 hidden lg:block">
         <Link
           to="/"
@@ -28,7 +26,13 @@ const DashboardLayout = () => {
         <ul className="flex flex-col gap-2">
           <li>
             <NavLink
-              to={"/dashboard"}
+              to={`${
+                role === "user"
+                  ? "/dashboard/home"
+                  : role === "admin"
+                  ? "/dashboard/admin"
+                  : role === "decorator" && "/dashboard/decorator"
+              }`}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition ${
                   isActive
@@ -82,19 +86,6 @@ const DashboardLayout = () => {
                   <CalendarDays size={20} />
                   Bookings
                 </NavLink>
-                <NavLink
-                  to={"/dashboard/clients"}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition ${
-                      isActive
-                        ? "bg-[#EFE8FF] text-[#8E6CE4] font-semibold"
-                        : "text-base-content/70 hover:bg-base-100"
-                    }`
-                  }
-                >
-                  <Users size={20} />
-                  Clients
-                </NavLink>
               </>
             )}
 
@@ -134,7 +125,7 @@ const DashboardLayout = () => {
             {role === "decorator" && (
               <>
                 <NavLink
-                  to={"/dashboard/user/projects"}
+                  to={"/dashboard/projects"}
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition ${
                       isActive
@@ -146,24 +137,11 @@ const DashboardLayout = () => {
                   <Paintbrush size={20} />
                   Assigned Projects
                 </NavLink>
-                <NavLink
-                  to={"/dashboard/user/today"}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition ${
-                      isActive
-                        ? "bg-[#EFE8FF] text-[#8E6CE4] font-semibold"
-                        : "text-base-content/70 hover:bg-base-100"
-                    }`
-                  }
-                >
-                  <CalendarDays size={20} />
-                  Today's Schedule
-                </NavLink>
               </>
             )}
 
             <NavLink
-              to={"/settings"}
+              to={"/dashboard/profile"}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition ${
                   isActive
@@ -172,14 +150,13 @@ const DashboardLayout = () => {
                 }`
               }
             >
-              <Settings size={20} />
-              Settings
+              <User size={20} />
+              Profile
             </NavLink>
           </li>
         </ul>
       </aside>
 
-      {/* MAIN CONTENT */}
       <main className="flex-1 pt-5">
         <Outlet />
       </main>

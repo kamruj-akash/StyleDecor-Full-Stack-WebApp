@@ -2,12 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { Edit, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 import useAxios from "../../../hooks/useAxios";
+import { axiosSecure } from "../../../hooks/useAxiosSecure";
 
 const ServicesList = () => {
   const [openModal, setOpenModal] = useState(false);
   const axiosClient = useAxios();
-  const { data: services } = useQuery({
+  const { data: services, refetch } = useQuery({
     queryKey: ["services"],
     queryFn: async () => {
       const res = await axiosClient("/services");
@@ -24,12 +26,27 @@ const ServicesList = () => {
     const image_API_URL = `https://api.imgbb.com/1/upload?key=${
       import.meta.env.VITE_ImageBB_API
     }`;
-
     axiosClient.post(image_API_URL, formData).then((res) => {
       const photoUrl = res.data.data.url;
-
-      console.log(photoUrl);
+      delete data.photo;
+      const newService = { ...data, thumbnail: photoUrl };
+      axiosSecure.post("/service", newService).then(() => {
+        toast.success("Service Added Success!!");
+        setOpenModal(false);
+        refetch();
+      });
     });
+  };
+
+  const handleDeleteService = async (id) => {
+    try {
+      await axiosSecure.delete(`/service/${id}`);
+      toast.success("Service deleted successfully!");
+      refetch();
+    } catch (error) {
+      toast.error("Failed to delete service!");
+      console.error(error);
+    }
   };
 
   return (
@@ -38,9 +55,9 @@ const ServicesList = () => {
         {/* HEADER */}
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold">Decorators</h1>
+            <h1 className="text-3xl font-bold">Services</h1>
             <p className="text-base-content/60">
-              Manage and organize all decorators on the platform.
+              Manage and organize all services on the platform.
             </p>
           </div>
 
@@ -48,7 +65,7 @@ const ServicesList = () => {
             onClick={() => setOpenModal(true)}
             className="btn bg-[#8E6CE4] hover:bg-[#7d5bd6] text-white rounded-xl px-5"
           >
-            <Plus size={18} /> Add Decorator
+            <Plus size={18} /> Add Service
           </button>
         </div>
         {/* TABLE CONTAINER */}
@@ -103,7 +120,10 @@ const ServicesList = () => {
                 <button className="text-gray-500 hover:text-primary transition">
                   <Edit size={18} />
                 </button>
-                <button className="text-gray-500 hover:text-red-500 transition">
+                <button
+                  onClick={() => handleDeleteService(item._id)}
+                  className="text-gray-500 hover:text-red-500 transition"
+                >
                   <Trash2 size={18} />
                 </button>
               </div>
@@ -231,7 +251,9 @@ const ServicesList = () => {
               <div>
                 <label className="font-medium">Availability</label>
                 <select
-                  {...register("available")}
+                  {...register("available", {
+                    setValueAs: (v) => v === "true",
+                  })}
                   className="select select-bordered w-full rounded-xl h-12 mt-1"
                 >
                   <option value="true">Available</option>

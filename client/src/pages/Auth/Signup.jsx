@@ -2,12 +2,15 @@ import axios from "axios";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router";
+import Loading from "../../Components/common/Loading";
 import useAuth from "../../hooks/useAuth";
 import useAxios from "../../hooks/useAxios";
 
 const Signup = () => {
-  const { googleLogin, registerUser, updateProfileInfo } = useAuth();
+  const { googleLogin, registerUser, updateProfileInfo, setLoading, loading } =
+    useAuth();
   const [showPass, setShowPass] = useState(false);
   const axiosClient = useAxios();
   const navigate = useNavigate();
@@ -18,6 +21,7 @@ const Signup = () => {
   } = useForm();
 
   const handleRegisterUser = (data) => {
+    setLoading(true);
     const userPhoto = data.photo[0];
     const formData = new FormData();
     formData.append("image", userPhoto);
@@ -25,41 +29,59 @@ const Signup = () => {
       import.meta.env.VITE_ImageBB_API
     }`;
 
-    axios.post(image_API_URL, formData).then((res) => {
-      const photoUrl = res.data.data.url;
-      const userInfo = {
-        email: data.email,
-        displayName: data.name,
-        photoURL: photoUrl,
-      };
-      axiosClient.post("/user", userInfo).then(() => {
-        registerUser(data.email, data.password).then(() => {
-          const userProfile = {
-            displayName: data.name,
-            photoURL: photoUrl,
-          };
-          updateProfileInfo(userProfile).then(() => {
-            navigate("/");
-          });
+    axios
+      .post(image_API_URL, formData)
+      .then((res) => {
+        const photoUrl = res.data.data.url;
+        const userInfo = {
+          email: data.email,
+          displayName: data.name,
+          photoURL: photoUrl,
+        };
+        axiosClient.post("/user", userInfo).then(() => {
+          registerUser(data.email, data.password)
+            .then(() => {
+              const userProfile = {
+                displayName: data.name,
+                photoURL: photoUrl,
+              };
+              updateProfileInfo(userProfile).then(() => {
+                navigate("/");
+              });
+            })
+            .catch(() => {
+              toast.error("login failed"), setLoading(false);
+            });
         });
+      })
+      .catch(() => {
+        toast.error("login failed"), setLoading(false);
       });
-    });
-
-    // registerUser(data.email, data.password).then(() => {});
   };
 
   const handleGoogleLogin = () => {
-    googleLogin().then((res) => {
-      const userInfo = {
-        displayName: res.user.displayName,
-        email: res.user.email,
-        photoURL: res.user.photoURL,
-      };
-      axiosClient.post("/user", userInfo).then(() => {
-        navigate("/");
+    googleLogin()
+      .then((res) => {
+        const userInfo = {
+          displayName: res.user.displayName,
+          email: res.user.email,
+          photoURL: res.user.photoURL,
+        };
+        axiosClient
+          .post("/user", userInfo)
+          .then(() => {
+            navigate("/");
+          })
+          .catch(() => {
+            toast.error("login failed"), setLoading(false);
+          });
+      })
+      .catch(() => {
+        toast.error("login failed"), setLoading(false);
       });
-    });
   };
+
+  if (loading) return <Loading />;
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-base-100">

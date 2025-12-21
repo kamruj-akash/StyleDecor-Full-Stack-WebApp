@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-const ServiceCard = ({ image, title, price, description, tag, _id }) => {
+const ServiceCard = ({ image, title, price, description, tag, id }) => {
   return (
     <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
       {/* Image */}
@@ -24,7 +24,7 @@ const ServiceCard = ({ image, title, price, description, tag, _id }) => {
         <p className="text-sm text-gray-500 line-clamp-2">{description}</p>
 
         <Link
-          to={`/service/${_id}`}
+          to={`/service/${id}`}
           className="w-full btn bg-purple-500 hover:bg-purple-600 text-white py-2.5 rounded-full font-medium transition"
         >
           View Details

@@ -1,48 +1,18 @@
+import { useQuery } from "@tanstack/react-query";
+import Loading from "../../Components/common/Loading";
+import { axiosClient } from "../../hooks/useAxios";
 import ServiceCard from "./ServiceCard";
 
 const Services = () => {
-  const allServices = [
-    {
-      id: 1,
-      title: "Enchanted Garden Wedding",
-      price: "৳15,000",
-      description:
-        "Transform your special day into a fairytale with lush florals and elegant outdoor decoration.",
-      tag: "Wedding",
-      image:
-        "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?q=80&w=1600",
+  const { data: allServices, isLoading } = useQuery({
+    queryKey: ["services"],
+    queryFn: async () => {
+      const { data } = await axiosClient("/services");
+      return data;
     },
-    {
-      id: 2,
-      title: "Luxury Birthday Setup",
-      price: "৳8,000",
-      description:
-        "Premium birthday decoration with balloons, lights, backdrop and theme setup.",
-      tag: "Birthday",
-      image:
-        "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1600",
-    },
-    {
-      id: 3,
-      title: "Corporate Event Decoration",
-      price: "৳20,000",
-      description:
-        "Professional stage, lighting, branding and seating setup for corporate programs.",
-      tag: "Corporate",
-      image:
-        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1600",
-    },
-    {
-      id: 2,
-      title: "Luxury Birthday Setup",
-      price: "৳8,000",
-      description:
-        "Premium birthday decoration with balloons, lights, backdrop and theme setup.",
-      tag: "Birthday",
-      image:
-        "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1600",
-    },
-  ];
+  });
+
+  if (isLoading) return <Loading />;
 
   return (
     <div className=" bg-gray-50 px-6 py-12">
@@ -56,14 +26,15 @@ const Services = () => {
 
       {/* Services Grid */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {allServices.map((service) => (
+        {allServices?.map((service) => (
           <ServiceCard
-            key={service.id}
-            image={service.image}
-            title={service.title}
-            price={service.price}
+            key={service._id}
+            id={service._id}
+            image={service.thumbnail}
+            title={service.service_name}
+            price={service.cost}
             description={service.description}
-            tag={service.tag}
+            tag={service.category}
           />
         ))}
       </div>

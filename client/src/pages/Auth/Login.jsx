@@ -2,39 +2,53 @@ import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router";
+import Loading from "../../Components/common/Loading";
 import useAuth from "../../hooks/useAuth";
 import useAxios from "../../hooks/useAxios";
 
 const Login = () => {
   const axiosClient = useAxios();
   const [showPass, setShowPass] = useState(false);
-  const { googleLogin, emailLogin } = useAuth();
+  const { googleLogin, emailLogin, setLoading, loading } = useAuth();
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
-    emailLogin(email, password).then((data) => {
-      toast.success("Login Success");
-      const userEmail = { email: data.user.email };
-      navigate(location.state || "/");
-      axiosClient.patch("/user/login", userEmail);
-    });
+    emailLogin(email, password)
+      .then((data) => {
+        toast.success("Login Success");
+        const userEmail = { email: data.user.email };
+        navigate(location.state || "/");
+        axiosClient.patch("/user/login", userEmail);
+      })
+      .catch(() => {
+        toast.error("login failed"), setLoading(false);
+      });
   };
 
   const handleGoogleLogin = () => {
-    googleLogin().then((data) => {
-      const userEmail = { email: data.user.email };
-      toast.success("Login Success");
-      navigate(location.state || "/");
-      axiosClient.patch("/user/login", userEmail);
-    });
+    googleLogin()
+      .then((res) => {
+        const userInfo = {
+          displayName: res.user.displayName,
+          email: res.user.email,
+          photoURL: res.user.photoURL,
+        };
+        axiosClient.post("/user", userInfo).then(() => {
+          navigate("/");
+        });
+      })
+      .catch(() => {
+        toast.error("login failed"), setLoading(false);
+      });
   };
+
+  if (loading) return <Loading />;
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-base-100">
-      {/* LEFT SIDE FORM */}
       <div className="flex items-center justify-center px-6 md:px-14 lg:px-20">
         <div className="w-full max-w-md">
           {/* Title */}
@@ -126,7 +140,6 @@ const Login = () => {
         </div>
       </div>
 
-      {/* RIGHT SIDE IMAGE */}
       <div className="hidden lg:block">
         <img
           src="https://cdn.pixabay.com/photo/2016/08/26/15/06/home-1622401_1280.jpg"

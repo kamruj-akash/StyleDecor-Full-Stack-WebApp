@@ -1,10 +1,43 @@
-import { CheckCircle } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link } from "react-router";
+import toast from "react-hot-toast";
+import { useNavigate, useParams } from "react-router";
+import Loading from "../../Components/common/Loading";
+import useAuth from "../../hooks/useAuth";
+import { axiosClient } from "../../hooks/useAxios";
 import BookingModal from "./BookingModal";
+import useRole from "../../hooks/useRole";
 
 const ServiceDetails = () => {
+  const [serviceDate, setServiceDate] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+
+  const { id: serviceId } = useParams();
+  const { user } = useAuth();
+  const {role} = useRole()
+  const navigate = useNavigate();
+
+  const { data: service, isLoading } = useQuery({
+    queryKey: ["service", serviceId],
+    queryFn: async () => {
+      const { data } = await axiosClient(`/service/${serviceId}`);
+      return data;
+    },
+  });
+
+  const {
+    category,
+    cost,
+    description,
+    duration_estimate,
+    service_name,
+    service_type,
+    thumbnail,
+    unit,
+    _id,
+  } = service || {};
+
+  if (isLoading) return <Loading />;
 
   return (
     <>
@@ -13,15 +46,15 @@ const ServiceDetails = () => {
           {/* Banner Image */}
           <div className="w-full h-80 rounded-3xl overflow-hidden">
             <img
-              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1600"
-              alt="Wedding Ceremony Decor"
+              src={thumbnail}
+              alt={service_name}
               className="w-full h-full object-cover"
             />
           </div>
 
           {/* Breadcrumb */}
           <p className="text-sm text-gray-400">
-            Home &gt; Services &gt; Wedding Ceremony Decor
+            Home &gt; Services &gt; {service_name}
           </p>
 
           {/* Main Content Layout */}
@@ -31,60 +64,30 @@ const ServiceDetails = () => {
               {/* Title */}
               <div>
                 <span className="text-xs bg-purple-100 text-purple-600 px-3 py-1 rounded-full font-medium">
-                  Event Decoration
+                  {category}
                 </span>
 
                 <h1 className="text-3xl font-bold text-gray-900 mt-3">
-                  Wedding Ceremony Decor
+                  {service_name}
                 </h1>
 
                 <p className="text-purple-600 text-xl font-semibold mt-2">
-                  $1,299 / Event
+                  {cost} / {unit}
                 </p>
+
+                <p className="text-gray-600 text-sm mt-1">
+                  Service Type: {service_type}
+                </p>
+
+                {duration_estimate && (
+                  <p className="text-gray-600 text-sm">
+                    Duration: {duration_estimate}
+                  </p>
+                )}
               </div>
 
               {/* Description */}
-              <p className="text-gray-500 leading-relaxed">
-                Create the wedding of your dreams with our bespoke ceremony
-                decoration service. Our expert team specializes in crafting
-                breathtaking environments that reflect your personal style and
-                love story. From elegant floral arrangements and aisle runners
-                to stunning altars and atmospheric lighting, we handle every
-                detail to ensure your special day is as beautiful as you've
-                imagined.
-                <br />
-                <br />
-                We work closely with you to understand your vision, theme, and
-                color palette. Whether you desire a classic, modern, rustic, or
-                lavish celebration, our designers will bring it to life with
-                creativity and precision, creating a memorable backdrop for your
-                vows.
-              </p>
-
-              {/* What's Included */}
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                  What’s Included
-                </h2>
-
-                <ul className="space-y-3">
-                  {[
-                    "Full consultation and concept design session",
-                    "Customized altar or archway decoration",
-                    "Aisle decor, including runner and chair arrangements",
-                    "High-quality silk or fresh floral arrangements",
-                    "Professional setup and breakdown service by our team",
-                  ].map((item, index) => (
-                    <li
-                      key={index}
-                      className="flex items-center gap-3 text-gray-600"
-                    >
-                      <CheckCircle size={18} className="text-purple-500" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <p className="text-gray-500 leading-relaxed">{description}</p>
             </div>
 
             {/* Booking Summary Card */}
@@ -97,74 +100,61 @@ const ServiceDetails = () => {
                 <div className="flex justify-between">
                   <span>Service:</span>
                   <span className="font-medium text-gray-900">
-                    Wedding Decor
+                    {service_name}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Price:</span>
-                  <span className="font-medium text-gray-900">$1,299.00</span>
+                  <span className="font-medium text-gray-900">{cost}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Unit:</span>
-                  <span className="font-medium text-gray-900">Per Event</span>
+                  <span className="font-medium text-gray-900">{unit}</span>
                 </div>
               </div>
 
               <div className="mt-6">
                 <p className="text-sm text-gray-600 mb-2">
-                  Check Team Availability
+                  Select Booking Date
                 </p>
                 <input
                   type="date"
+                  onChange={(e) => setServiceDate(e.target.value)}
                   className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"
                 />
               </div>
 
               <button
-                onClick={() => setIsOpen(true)}
-                className="mt-6 w-full bg-purple-500 hover:bg-purple-600 text-white py-2.5 rounded-full font-medium transition"
+                onClick={() => {
+                  if (!serviceDate) return toast.error("Please select a date!");
+
+                  if (!user) return navigate("/login");
+
+                  if (role !== "user")
+                    return toast.error("Only normal users can book services!");
+
+                  setIsOpen(true);
+                }}
+                className="btn mt-6 w-full bg-purple-500 hover:bg-purple-600 text-white py-2.5 rounded-full font-medium transition"
               >
                 Book Now
               </button>
             </div>
           </div>
-
-          {/* Related Services */}
-          <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">
-              Related Services
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3].map((item) => (
-                <div
-                  key={item}
-                  className="bg-white rounded-2xl shadow-md overflow-hidden"
-                >
-                  <img
-                    src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800"
-                    alt="Related Service"
-                    className="w-full h-44 object-cover"
-                  />
-                  <div className="p-4 space-y-1">
-                    <h3 className="font-semibold text-gray-900">
-                      Corporate Event Styling
-                    </h3>
-                    <p className="text-sm text-gray-500">From $999</p>
-                    <Link
-                      to={`/service/${item._id}`}
-                      className=" btn  text-purple-500 text-sm font-medium mt-2"
-                    >
-                      View Details
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
-      <BookingModal setIsOpen={setIsOpen} isOpen={isOpen} />
+
+      {/* BOOKING MODAL */}
+      <BookingModal
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        serviceId={_id}
+        serviceDate={serviceDate}
+        service_name={service_name}
+        cost={cost}
+        category={category}
+        service_type={service_type}
+      />
     </>
   );
 };

@@ -35,6 +35,7 @@ const AuthContextProvider = ({ children }) => {
   };
 
   const updateProfileInfo = (userInfo) => {
+    setLoading(true);
     return updateProfile(auth.currentUser, userInfo);
   };
 
